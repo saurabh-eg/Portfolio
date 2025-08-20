@@ -1,5 +1,6 @@
 export const heroImages = {
-  showcase: 'https://picsum.photos/seed/showcase/1600/900',
+  // Tech-themed wide image for hero background
+  showcase: 'https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1920&auto=format&fit=crop',
 }
 
 export const serviceIcons = {
@@ -20,5 +21,17 @@ export const clientLogos = [
   'https://logo.clearbit.com/vercel.com',
   'https://logo.clearbit.com/netlify.com',
   'https://logo.clearbit.com/shopify.com',
+  'https://logo.clearbit.com/atlassian.com',
+  'https://logo.clearbit.com/figma.com',
+  'https://logo.clearbit.com/microsoft.com',
+  'https://logo.clearbit.com/google.com',
+  'https://logo.clearbit.com/airbnb.com',
+  'https://logo.clearbit.com/notion.so',
+  'https://logo.clearbit.com/dropbox.com',
+  'https://logo.clearbit.com/asana.com',
+  'https://logo.clearbit.com/digitalocean.com',
+  'https://logo.clearbit.com/heroku.com',
+  'https://logo.clearbit.com/intercom.com',
+  'https://logo.clearbit.com/linear.app',
 ]
 

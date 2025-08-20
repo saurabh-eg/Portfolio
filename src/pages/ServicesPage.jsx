@@ -3,8 +3,13 @@ import Reveal from '../components/common/Reveal.jsx'
 import { serviceIcons } from '../assets/images.js'
 import { serviceCategories } from '../data/content.js'
 import PageTransition from '../components/common/PageTransition.jsx'
+import { FiArrowRight, FiCheck, FiStar } from 'react-icons/fi'
+import { Link } from 'react-router-dom'
 
 const categories = serviceCategories.map((c) => ({ id: c.id, title: c.title, blurb: c.summary, subServices: c.subServices }))
+
+// Slugify helper for sub-service URLs
+const slugify = (str) => str.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
 
 function ServicesPage() {
   return (
@@ -14,48 +19,135 @@ function ServicesPage() {
         description="Comprehensive digital solutions: development, design, marketing, support, emerging tech, and business solutions."
       />
 
-      <section className="bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
+      {/* Hero Section */}
+      <section className="relative py-24 bg-gradient-to-br from-slate-50 via-blue-50/50 to-indigo-50 overflow-hidden">
+        <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMSIgZmlsbD0iIzMzMzMzMzIwIi8+Cjwvc3ZnPg==')] opacity-30"></div>
+        
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <h1 className="font-display text-3xl font-semibold text-gray-900">Our Comprehensive Digital Solutions</h1>
-            <p className="mt-4 max-w-3xl text-gray-600">We provide end-to-end services to design, build, launch, and grow modern digital products across web, mobile, and the cloud.</p>
+            <div className="text-center">
+              <div className="inline-flex items-center rounded-full bg-blue-100 px-4 py-2 mb-8">
+                <span className="text-sm font-medium text-blue-900">🎯 Digital Solutions</span>
+              </div>
+              
+              <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold bg-gradient-to-r from-gray-900 via-blue-800 to-indigo-800 bg-clip-text text-transparent leading-tight mb-6">
+                Our Comprehensive Digital Solutions
+              </h1>
+              
+              <p className="text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
+                We provide end-to-end services to design, build, launch, and grow modern digital products across web, mobile, and the cloud with cutting-edge technology.
+              </p>
+              
+              <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-6">
+                <Link 
+                  to="/contact" 
+                  className="group inline-flex items-center rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-8 py-4 text-lg font-semibold shadow-lg hover:shadow-xl hover:from-blue-700 hover:to-indigo-700 transform hover:-translate-y-0.5 transition-all duration-200"
+                >
+                  <span className="text-white font-semibold">Get Started</span>
+                  <FiArrowRight className="ml-2 text-white group-hover:translate-x-1 transition-transform" />
+                </Link>
+                
+                <Link 
+                  to="/portfolio" 
+                  className="group inline-flex items-center rounded-xl border-2 border-gray-300 bg-white/80 backdrop-blur px-8 py-4 text-lg font-semibold text-gray-700 hover:bg-white hover:border-blue-300 hover:text-blue-700 shadow-sm hover:shadow-md transform hover:-translate-y-0.5 transition-all duration-200"
+                >
+                  <FiStar className="mr-2 group-hover:scale-110 transition-transform" />
+                  View Case Studies
+                </Link>
+              </div>
+            </div>
           </Reveal>
         </div>
       </section>
 
-      <section className="sticky top-16 z-30 bg-white/80 backdrop-blur border-y border-gray-100">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-3 overflow-x-auto">
+      {/* Navigation */}
+      <section className="sticky top-16 z-30 bg-white/90 backdrop-blur-md border-y border-gray-100 shadow-sm">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-4 overflow-x-auto">
           <div className="flex items-center gap-3">
             {categories.map((c) => (
-              <a key={c.id} href={`#${c.id}`} className="whitespace-nowrap rounded-full border border-gray-200 px-3 py-1 text-sm text-gray-700 hover:bg-gray-100">{c.title}</a>
+              <a 
+                key={c.id} 
+                href={`#${c.id}`} 
+                className="group whitespace-nowrap rounded-full bg-white border border-gray-200 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-blue-50 hover:border-blue-200 hover:text-blue-700 shadow-sm hover:shadow-md transform hover:-translate-y-0.5 transition-all duration-200"
+              >
+                {c.title}
+              </a>
             ))}
           </div>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 space-y-16">
-        {categories.map((c) => (
+      {/* Services Sections */}
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 space-y-24">
+        {categories.map((c, categoryIndex) => (
           <section id={c.id} key={c.id}>
-            <Reveal>
-              <div className="grid lg:grid-cols-3 gap-6 items-start">
-                <div className="lg:col-span-1">
-                  <h2 className="text-2xl font-semibold text-gray-900">{c.title}</h2>
-                  <p className="mt-2 text-gray-600">{c.blurb}</p>
+            <Reveal delay={categoryIndex * 0.1}>
+              <div className="grid lg:grid-cols-3 gap-12 items-start">
+                
+                {/* Category Header */}
+                <div className="lg:col-span-1 lg:sticky lg:top-32">
+                  <div className="bg-gradient-to-br from-white to-gray-50 rounded-2xl p-8 border border-gray-100 shadow-lg">
+                    <div className="w-16 h-16 bg-gradient-to-r from-blue-500 to-indigo-600 rounded-2xl flex items-center justify-center mb-6 shadow-lg">
+                      <img 
+                        src={serviceIcons[c.id] || serviceIcons['web-app-dev']} 
+                        alt="" 
+                        className="w-8 h-8 text-white" 
+                      />
+                    </div>
+                    
+                    <h2 className="text-3xl font-display font-bold text-gray-900 mb-4">{c.title}</h2>
+                    <p className="text-lg text-gray-600 leading-relaxed mb-6">{c.blurb}</p>
+                    
+                    <Link to={`/services/${c.id}`} className="flex items-center text-blue-600 font-medium">
+                      <span>Explore Services</span>
+                      <FiArrowRight className="ml-2" />
+                    </Link>
+                  </div>
                 </div>
+                
+                {/* Services Grid */}
                 <div className="lg:col-span-2">
-                  <div className="grid gap-6 grid-cols-1 sm:grid-cols-2">
+                  <div className="grid gap-8 grid-cols-1 sm:grid-cols-2">
                     {c.subServices.map((s, i) => (
-                      <Reveal key={s.title} delay={i * 0.03}>
-                        <div className="rounded-xl overflow-hidden border border-gray-200 hover:shadow-lg">
-                          <div className="aspect-video bg-gray-100 overflow-hidden">
-                            <img src={serviceIcons[c.id] || serviceIcons['web-app-dev']} alt="" className="h-full w-full object-cover" loading="lazy" />
+                      <Reveal key={s.title} delay={i * 0.1}>
+                        <div className="group bg-white rounded-2xl border border-gray-100 shadow-lg hover:shadow-2xl hover:border-blue-200 transform hover:-translate-y-2 transition-all duration-300 overflow-hidden">
+                          
+                          {/* Service Image/Icon */}
+                          <div className="aspect-video bg-gradient-to-br from-blue-50 to-indigo-50 overflow-hidden relative">
+                            <img 
+                              src={serviceIcons[c.id] || serviceIcons['web-app-dev']} 
+                              alt="" 
+                              className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500" 
+                              loading="lazy" 
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-tr from-blue-600/20 to-indigo-500/10"></div>
                           </div>
-                          <div className="p-5">
-                            <h3 className="font-medium text-gray-900">{s.title}</h3>
-                            <p className="mt-2 text-sm text-gray-600">{s.description}</p>
-                            <ul className="mt-3 list-disc pl-5 text-sm text-gray-600 space-y-1">
-                              {s.benefits.map((b) => (<li key={b}>{b}</li>))}
-                            </ul>
+                          
+                          {/* Service Content */}
+                          <div className="p-6">
+                            <h3 className="text-xl font-display font-semibold text-gray-900 mb-3 group-hover:text-blue-700 transition-colors">
+                              {s.title}
+                            </h3>
+                            
+                            <p className="text-gray-600 leading-relaxed mb-4">{s.description}</p>
+                            
+                            {/* Benefits List */}
+                            <div className="space-y-2">
+                              {s.benefits.map((b) => (
+                                <div key={b} className="flex items-start gap-2">
+                                  <FiCheck className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                                  <span className="text-sm text-gray-600">{b}</span>
+                                </div>
+                              ))}
+                            </div>
+                            
+                            {/* Learn More Link */}
+                            <div className="mt-6 pt-4 border-t border-gray-100">
+                              <Link to={`/services/${c.id}/${slugify(s.title)}`} className="flex items-center text-blue-600 font-medium group-hover:text-blue-700 transition-colors">
+                                <span className="text-sm">Learn More</span>
+                                <FiArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                              </Link>
+                            </div>
                           </div>
                         </div>
                       </Reveal>
@@ -68,10 +160,45 @@ function ServicesPage() {
         ))}
       </div>
 
-      <section className="bg-primary-600">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 text-center">
-          <h2 className="text-3xl font-display font-semibold text-white">Ready to Unlock Your Digital Potential?</h2>
-          <a href="/contact" className="mt-6 inline-flex items-center rounded-md bg-white px-6 py-3 text-primary-700">Get a Free Consultation</a>
+      {/* CTA Section */}
+      <section className="relative py-24 bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 overflow-hidden">
+        <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMSIgZmlsbD0iIzMzMzMzMzIwIi8+Cjwvc3ZnPg==')] opacity-20"></div>
+        
+        <div className="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
+          <Reveal>
+            <div className="mb-8">
+              <div className="inline-flex items-center rounded-full bg-white/10 backdrop-blur px-4 py-2 mb-6">
+                <span className="text-sm font-medium text-blue-200">🚀 Ready to Start?</span>
+              </div>
+              
+              <h2 className="text-4xl sm:text-5xl font-display font-bold text-white mb-6 leading-tight">
+                Ready to Transform Your 
+                <span className="bg-gradient-to-r from-blue-400 to-indigo-400 bg-clip-text text-transparent"> Digital Presence?</span>
+              </h2>
+              
+              <p className="text-xl text-blue-100 mb-10 max-w-2xl mx-auto leading-relaxed">
+                Let's discuss your project and create a custom solution that drives results. Get started with a free consultation.
+              </p>
+            </div>
+            
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
+              <Link 
+                to="/contact" 
+                className="group inline-flex items-center rounded-2xl bg-gradient-to-r from-white to-blue-50 px-8 py-4 text-lg font-semibold shadow-xl hover:shadow-2xl hover:scale-105 transform transition-all duration-200"
+              >
+                <span className="text-gray-900 font-semibold">Get a Free Consultation</span>
+                <FiArrowRight className="ml-3 text-gray-900 group-hover:translate-x-1 transition-transform" />
+              </Link>
+              
+              <Link 
+                to="/portfolio" 
+                className="group inline-flex items-center rounded-2xl border-2 border-white/30 bg-white/10 backdrop-blur px-8 py-4 text-lg font-semibold text-white hover:bg-white/20 hover:border-white/50 transition-all duration-200"
+              >
+                View Case Studies
+                <FiStar className="ml-3 w-5 h-5 group-hover:scale-110 transition-transform" />
+              </Link>
+            </div>
+          </Reveal>
         </div>
       </section>
     </PageTransition>
@@ -79,4 +206,3 @@ function ServicesPage() {
 }
 
 export default ServicesPage
-

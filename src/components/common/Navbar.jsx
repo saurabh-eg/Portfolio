@@ -29,18 +29,25 @@ function Navbar() {
                 key={item.to}
                 to={item.to}
                 className={({ isActive }) =>
-                  `text-sm font-medium transition-colors ${isActive ? 'text-primary-700' : 'text-gray-700 hover:text-primary-700'}`
+                  `text-sm font-medium transition-colors focus:outline-none px-1.5 py-1 ${
+                    isActive
+                      ? 'text-primary-600 border-b-2 border-primary-500'
+                      : 'text-slate-700 hover:text-slate-900'
+                  }`
                 }
               >
                 {item.label}
               </NavLink>
             ))}
-            <Link to="/contact" className="ml-2 btn">
+            <Link
+              to="/contact"
+              className="ml-2 inline-flex items-center rounded-lg bg-primary-600 px-4 py-2 text-sm font-semibold text-white hover:bg-primary-700 focus:outline-none"
+            >
               Get a Free Consultation
             </Link>
           </nav>
 
-          <button aria-label="Menu" className="md:hidden p-2" onClick={() => setOpen((v) => !v)}>
+          <button aria-label="Menu" className="md:hidden p-2 focus:outline-none" onClick={() => setOpen((v) => !v)}>
             {open ? <FiX size={22} /> : <FiMenu size={22} />}
           </button>
         </div>
@@ -55,7 +62,7 @@ function Navbar() {
                 to={item.to}
                 onClick={() => setOpen(false)}
                 className={({ isActive }) =>
-                  `block rounded px-3 py-2 text-sm ${isActive ? 'bg-primary-50 text-primary-700' : 'text-gray-700 hover:bg-gray-50'}`
+                  `block rounded px-3 py-2 text-sm ${isActive ? 'text-primary-700 bg-primary-50' : 'text-slate-700 hover:bg-slate-50'}`
                 }
               >
                 {item.label}

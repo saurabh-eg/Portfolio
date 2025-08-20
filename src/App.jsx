@@ -16,6 +16,8 @@ import ContactPage from './pages/ContactPage.jsx'
 import BlogListPage from './pages/BlogListPage.jsx'
 import BlogPostPage from './pages/BlogPostPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
+import ExploreServicesPage from './pages/ExploreServicesPage.jsx'
+import SubServicePage from './pages/SubServicePage.jsx'
 
 function RoutedPages() {
   const location = useLocation()
@@ -24,7 +26,9 @@ function RoutedPages() {
       <Routes location={location} key={location.pathname}>
         <Route path="/" element={<HomePage />} />
         <Route path="/services" element={<ServicesPage />} />
+        <Route path="/services/explore" element={<ExploreServicesPage />} />
         <Route path="/services/:category" element={<ServiceCategoryPage />} />
+        <Route path="/services/:category/:subservice" element={<SubServicePage />} />
         <Route path="/portfolio" element={<PortfolioPage />} />
         <Route path="/portfolio/:slug" element={<ProjectDetailPage />} />
         <Route path="/about-us" element={<AboutPage />} />
