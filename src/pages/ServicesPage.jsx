@@ -1,6 +1,6 @@
 import Seo from '../components/common/Seo.jsx'
 import Reveal from '../components/common/Reveal.jsx'
-import { serviceIcons } from '../assets/images.js'
+import { serviceIcons, subServiceImages } from '../assets/images.js'
 import { serviceCategories } from '../data/content.js'
 import PageTransition from '../components/common/PageTransition.jsx'
 import { FiArrowRight, FiCheck, FiStar } from 'react-icons/fi'
@@ -85,16 +85,36 @@ function ServicesPage() {
               <div className="grid lg:grid-cols-3 gap-12 items-start">
                 {/* Category Header */}
                 <div className="lg:col-span-1 lg:sticky lg:top-32">
-                  <div className="bg-gradient-to-br from-white to-gray-50 rounded-2xl p-8 border border-gray-100 shadow-lg hover:shadow-2xl hover:border-blue-200 transform hover:-translate-y-1 transition-all duration-300 group">
-                    <div className="w-16 h-16 bg-gradient-to-r from-blue-500 to-indigo-600 rounded-2xl flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform duration-200">
+                  <div className="bg-gradient-to-br from-white to-gray-50 rounded-2xl p-8 border border-gray-100 shadow-lg hover:shadow-2xl hover:border-blue-200 transform hover:-translate-y-1 transition-all duration-300 group relative">
+                    <div className="aspect-video w-full bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl overflow-hidden mb-6 shadow-md group-hover:shadow-lg transition-shadow duration-200 relative">
                       <img 
                         src={serviceIcons[c.id] || serviceIcons['web-app-dev']} 
-                        alt="" 
-                        className="w-8 h-8 text-white" 
+                        alt={c.title} 
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
                       />
+                      <div className="absolute inset-0 bg-gradient-to-tr from-blue-600/20 to-indigo-500/10"></div>
                     </div>
                     <h2 className="text-3xl font-display font-bold text-gray-900 mb-4">{c.title}</h2>
                     <p className="text-lg text-gray-600 leading-relaxed mb-6">{c.blurb}</p>
+                    
+                    {/* Category Stats */}
+                    {(serviceCategories.find(cat => cat.id === c.id)?.pricing || serviceCategories.find(cat => cat.id === c.id)?.clientResults) && (
+                      <div className="bg-blue-50 rounded-lg p-4 mb-6 border border-blue-100">
+                        {serviceCategories.find(cat => cat.id === c.id)?.pricing && (
+                          <div className="mb-2">
+                            <span className="text-xs font-semibold text-blue-600 uppercase tracking-wide">Starting From</span>
+                            <p className="text-sm font-semibold text-gray-800">{serviceCategories.find(cat => cat.id === c.id)?.pricing}</p>
+                          </div>
+                        )}
+                        {serviceCategories.find(cat => cat.id === c.id)?.clientResults && (
+                          <div>
+                            <span className="text-xs font-semibold text-green-600 uppercase tracking-wide">Results</span>
+                            <p className="text-sm font-medium text-gray-700">{serviceCategories.find(cat => cat.id === c.id)?.clientResults}</p>
+                          </div>
+                        )}
+                      </div>
+                    )}
+                    
                     <Link to={`/services/${c.id}`} className="inline-flex items-center text-white font-semibold bg-gradient-to-r from-blue-600 to-indigo-600 px-6 py-3 rounded-xl shadow-lg hover:from-blue-700 hover:to-indigo-700 hover:scale-105 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-blue-400">
                       <span>Explore {c.title}</span>
                       <FiArrowRight className="ml-2" />
@@ -110,8 +130,8 @@ function ServicesPage() {
                           {/* Service Image/Icon */}
                           <div className="aspect-video bg-gradient-to-br from-blue-50 to-indigo-50 overflow-hidden relative">
                             <img 
-                              src={serviceIcons[c.id] || serviceIcons['web-app-dev']} 
-                              alt="" 
+                              src={subServiceImages[slugify(s.title)] || serviceIcons[c.id] || serviceIcons['web-app-dev']} 
+                              alt={s.title} 
                               className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500" 
                               loading="lazy" 
                             />
@@ -125,15 +145,51 @@ function ServicesPage() {
                             
                             <p className="text-gray-600 leading-relaxed mb-4">{s.description}</p>
                             
+                            {/* Pricing and Timeline */}
+                            {(s.pricing || s.timeline) && (
+                              <div className="grid grid-cols-2 gap-4 mb-4 p-3 bg-gray-50 rounded-lg">
+                                {s.pricing && (
+                                  <div>
+                                    <span className="text-xs font-semibold text-gray-500 uppercase tracking-wide">Starting At</span>
+                                    <p className="text-sm font-semibold text-blue-600">{s.pricing}</p>
+                                  </div>
+                                )}
+                                {s.timeline && (
+                                  <div>
+                                    <span className="text-xs font-semibold text-gray-500 uppercase tracking-wide">Timeline</span>
+                                    <p className="text-sm font-semibold text-gray-700">{s.timeline}</p>
+                                  </div>
+                                )}
+                              </div>
+                            )}
+                            
                             {/* Benefits List */}
-                            <div className="space-y-2">
-                              {s.benefits.map((b) => (
+                            <div className="space-y-2 mb-4">
+                              {s.benefits.slice(0, 3).map((b) => (
                                 <div key={b} className="flex items-start gap-2">
                                   <FiCheck className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
                                   <span className="text-sm text-gray-600">{b}</span>
                                 </div>
                               ))}
                             </div>
+                            
+                            {/* Technologies */}
+                            {s.technologies && (
+                              <div className="mb-4">
+                                <div className="flex flex-wrap gap-1">
+                                  {s.technologies.slice(0, 3).map((tech) => (
+                                    <span key={tech} className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-blue-50 text-blue-700 border border-blue-200">
+                                      {tech}
+                                    </span>
+                                  ))}
+                                  {s.technologies.length > 3 && (
+                                    <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-600">
+                                      +{s.technologies.length - 3} more
+                                    </span>
+                                  )}
+                                </div>
+                              </div>
+                            )}
                             
                             {/* Learn More Link */}
                             <div className="mt-6 pt-4 border-t border-gray-100">
