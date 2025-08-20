@@ -3,6 +3,7 @@ import PageTransition from '../components/common/PageTransition.jsx'
 import Reveal from '../components/common/Reveal.jsx'
 import { FiMail, FiPhone, FiMapPin, FiLinkedin, FiTwitter, FiGithub, FiSend, FiClock, FiMessageSquare, FiArrowRight } from 'react-icons/fi'
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 
 const contactMethods = [
   {
@@ -447,6 +448,30 @@ function ContactPage() {
                 </div>
               </Reveal>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Form Section */}
+      <section className="py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          {/* Help Links */}
+          <div className="mt-16 text-center">
+            <h3 className="text-lg font-semibold text-gray-900 mb-4">Looking for something else?</h3>
+            <div className="flex flex-wrap justify-center gap-6">
+              <Link to="/support" className="text-blue-600 hover:text-blue-700 font-medium">
+                Support Center
+              </Link>
+              <Link to="/refund" className="text-blue-600 hover:text-blue-700 font-medium">
+                Refund Policy
+              </Link>
+              <Link to="/privacy" className="text-blue-600 hover:text-blue-700 font-medium">
+                Privacy Policy
+              </Link>
+              <Link to="/terms" className="text-blue-600 hover:text-blue-700 font-medium">
+                Terms of Service
+              </Link>
+            </div>
           </div>
         </div>
       </section>

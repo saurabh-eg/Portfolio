@@ -19,6 +19,11 @@ import BlogPostPage from './pages/BlogPostPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 
 import SubServicePage from './pages/SubServicePage.jsx'
+import PrivacyPolicyPage from './pages/PrivacyPolicyPage.jsx'
+import TermsOfServicePage from './pages/TermsOfServicePage.jsx'
+import CookiePolicyPage from './pages/CookiePolicyPage.jsx'
+import RefundPolicyPage from './pages/RefundPolicyPage.jsx'
+import SupportPage from './pages/SupportPage.jsx'
 
 function RoutedPages() {
   const location = useLocation()
@@ -36,6 +41,11 @@ function RoutedPages() {
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/blog" element={<BlogListPage />} />
         <Route path="/blog/:slug" element={<BlogPostPage />} />
+        <Route path="/privacy" element={<PrivacyPolicyPage />} />
+        <Route path="/terms" element={<TermsOfServicePage />} />
+        <Route path="/cookies" element={<CookiePolicyPage />} />
+        <Route path="/refund" element={<RefundPolicyPage />} />
+        <Route path="/support" element={<SupportPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </AnimatePresence>
@@ -45,7 +55,7 @@ function RoutedPages() {
 function App() {
   return (
     <BrowserRouter>
-      <div className="min-h-screen flex flex-col">
+      <div className="min-h-screen bg-white">
         <Navbar />
         <ScrollToTop />
         <main className="flex-1">

@@ -8,7 +8,6 @@ import Testimonials from '../components/sections/Testimonials.jsx'
 import Hero from '../components/sections/Hero.jsx'
 import LogoCloud from '../components/sections/LogoCloud.jsx'
 import { FiArrowRight } from 'react-icons/fi'
-import ImageWithFallback from '../components/common/ImageWithFallback.jsx'
 import { company, testimonials as realTestimonials, serviceCategories } from '../data/content.js'
 
 // Helper for deep links to sub-services
@@ -236,7 +235,7 @@ function HomePage() {
               </p>
             </div>
             
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-6 mb-16">
               <Link 
                 to="/contact" 
                 className="group inline-flex items-center rounded-2xl bg-gradient-to-r from-white to-blue-50 px-8 py-4 text-lg font-semibold text-gray-900 shadow-xl hover:shadow-2xl hover:scale-105 transform transition-all duration-200"
@@ -254,6 +253,13 @@ function HomePage() {
                   <path d="M10 12a2 2 0 100-4 2 2 0 000 4z" />
                   <path fillRule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clipRule="evenodd" />
                 </svg>
+              </Link>
+            </div>
+            
+            {/* Additional Help Link */}
+            <div className="text-center">
+              <Link to="/support" className="text-gray-600 hover:text-blue-600 text-sm font-medium">
+                Need help? Visit our Support Center →
               </Link>
             </div>
             

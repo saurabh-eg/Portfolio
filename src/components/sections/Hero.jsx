@@ -15,7 +15,7 @@ function Hero() {
           className="h-full w-full object-cover scale-[1.01]"
           fallbackSeed="hero-bg"
         />
-        <div className="absolute inset-0 bg-black/25" />
+        <div className="absolute inset-0 bg-black/35" />
       </div>
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
@@ -53,15 +53,15 @@ function Hero() {
 
           {/* Trust badges row */}
           <div className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm text-white">
-            <div className="inline-flex items-center gap-2 rounded-xl bg-white/70 px-3 py-2 shadow">
+            <div className="inline-flex items-center gap-2 rounded-xl bg-black/40 px-3 py-2 shadow">
               <svg className="h-4 w-4 text-emerald-500" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M16.707 5.293a1 1 0 00-1.414-1.414L7 12.172 4.707 9.879A1 1 0 103.293 11.293l3 3a1 1 0 001.414 0l9-9z" clipRule="evenodd"/></svg>
               <span>98% client satisfaction</span>
             </div>
-            <div className="inline-flex items-center gap-2 rounded-xl bg-white/70 px-3 py-2 shadow">
+            <div className="inline-flex items-center gap-2 rounded-xl bg-black/40 px-3 py-2 shadow">
               <svg className="h-4 w-4 text-blue-500" viewBox="0 0 20 20" fill="currentColor"><path d="M2 5a2 2 0 012-2h2.5a1 1 0 01.894.553L8.618 5H16a2 2 0 012 2v1H2V5z"/><path fillRule="evenodd" d="M2 9h16v4a2 2 0 01-2 2H4a2 2 0 01-2-2V9zm5 2a1 1 0 100 2h6a1 1 0 100-2H7z" clipRule="evenodd"/></svg>
               <span>50+ projects delivered</span>
             </div>
-            <div className="inline-flex items-center gap-2 rounded-xl bg-white/70 px-3 py-2 shadow">
+            <div className="inline-flex items-center gap-2 rounded-xl bg-black/40 px-3 py-2 shadow">
               <svg className="h-4 w-4 text-indigo-500" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M10 2a1 1 0 01.894.553l1.618 3.236 3.571.519a1 1 0 01.554 1.706l-2.584 2.52.61 3.558a1 1 0 01-1.451 1.054L10 13.347l-3.212 1.689a1 1 0 01-1.451-1.054l.61-3.558-2.584-2.52A1 1 0 014.917 6.31l3.571-.52L10.106 2.553A1 1 0 0110 2z" clipRule="evenodd"/></svg>
               <span>Top-tier performance</span>
             </div>
@@ -76,7 +76,8 @@ function Hero() {
                 </div>
               ))}
             </div>
-            <div className="ml-4">
+            <div className="ml-4 bg-black/40 px-4 py-2 rounded-full">
+
               <div className="flex items-center">
                 {[1,2,3,4,5].map((i) => (
                   <svg key={i} className="w-4 h-4 text-yellow-300 drop-shadow" fill="currentColor" viewBox="0 0 20 20">

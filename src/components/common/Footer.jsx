@@ -41,11 +41,30 @@ function Footer() {
               <h4 className="font-display text-xl font-semibold text-white mb-6">Navigation</h4>
               <ul className="space-y-4">
                 {[
-                  { label: 'Services', to: '/services' },
-                  { label: 'Our Work', to: '/portfolio' },
-                  { label: 'About Us', to: '/about-us' },
-                  { label: 'Blog', to: '/blog' },
-                  { label: 'Contact', to: '/contact' }
+                  {
+                    label: 'Services',
+                    to: '/services'
+                  },
+                  {
+                    label: 'Our Work',
+                    to: '/portfolio'
+                  },
+                  {
+                    label: 'About Us',
+                    to: '/about'
+                  },
+                  {
+                    label: 'Blog',
+                    to: '/blog'
+                  },
+                  {
+                    label: 'Contact',
+                    to: '/contact'
+                  },
+                  {
+                    label: 'Support',
+                    to: '/support'
+                  }
                 ].map((item) => (
                   <li key={item.to}>
                     <Link 
@@ -91,13 +110,27 @@ function Footer() {
                 <h5 className="font-semibold text-white mb-4">Follow Us</h5>
                 <div className="flex items-center gap-3">
                   {[
-                    { Icon: FiLinkedin, href: '#', label: 'LinkedIn' },
-                    { Icon: FiTwitter, href: '#', label: 'Twitter' },
-                    { Icon: FiGithub, href: '#', label: 'GitHub' }
+                    {
+                      Icon: FiLinkedin,
+                      href: 'https://linkedin.com/company/moderntechagency',
+                      label: 'LinkedIn'
+                    },
+                    {
+                      Icon: FiTwitter,
+                      href: 'https://twitter.com/moderntechagency',
+                      label: 'Twitter'
+                    },
+                    {
+                      Icon: FiGithub,
+                      href: 'https://github.com/moderntechagency',
+                      label: 'GitHub'
+                    }
                   ].map(({ Icon, href, label }) => (
                     <a 
                       key={label}
                       href={href} 
+                      target="_blank"
+                      rel="noopener noreferrer"
                       aria-label={label}
                       className="w-10 h-10 rounded-lg bg-white/10 backdrop-blur flex items-center justify-center text-gray-300 hover:text-white hover:bg-blue-600 transform hover:-translate-y-1 transition-all duration-200 focus:outline-none"
                     >
@@ -117,9 +150,9 @@ function Footer() {
               © {new Date().getFullYear()} Modern Tech Agency. All rights reserved.
             </p>
             <div className="flex items-center gap-6 text-sm">
-              <a href="#" className="text-gray-400 hover:text-white transition-colors">Privacy Policy</a>
-              <a href="#" className="text-gray-400 hover:text-white transition-colors">Terms of Service</a>
-              <a href="#" className="text-gray-400 hover:text-white transition-colors">Cookie Policy</a>
+              <Link to="/privacy" className="text-gray-400 hover:text-white transition-colors">Privacy Policy</Link>
+              <Link to="/terms" className="text-gray-400 hover:text-white transition-colors">Terms of Service</Link>
+              <Link to="/cookies" className="text-gray-400 hover:text-white transition-colors">Cookie Policy</Link>
             </div>
           </div>
         </div>
