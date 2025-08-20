@@ -91,6 +91,12 @@ function AboutPage() {
 
       {/* Hero Section */}
       <section className="relative py-24 bg-gradient-to-br from-slate-50 via-emerald-50/50 to-teal-50 overflow-hidden">
+        {/* Decorative SVG background for extra visual interest */}
+        <div className="absolute inset-0 pointer-events-none">
+          <svg width="100%" height="100%" viewBox="0 0 1440 320" fill="none" xmlns="http://www.w3.org/2000/svg" className="absolute top-0 left-0 w-full h-64 opacity-20">
+            <path fill="#34d399" fillOpacity="0.3" d="M0,160L60,170.7C120,181,240,203,360,197.3C480,192,600,160,720,133.3C840,107,960,85,1080,101.3C1200,117,1320,171,1380,197.3L1440,224L1440,0L1380,0C1320,0,1200,0,1080,0C960,0,840,0,720,0C600,0,480,0,360,0C240,0,120,0,60,0L0,0Z"></path>
+          </svg>
+        </div>
         <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMSIgZmlsbD0iIzMzMzMzMzIwIi8+Cjwvc3ZnPg==')] opacity-30"></div>
         
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -193,14 +199,14 @@ function AboutPage() {
               const Icon = value.icon
               return (
                 <Reveal key={value.title} delay={index * 0.1}>
-                  <div className="group bg-white rounded-2xl p-8 border border-gray-100 shadow-lg hover:shadow-2xl hover:border-emerald-200 transform hover:-translate-y-2 transition-all duration-300">
-                    <div className={`w-16 h-16 bg-gradient-to-r ${value.color} rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-200`}>
+                  <div className="group bg-white rounded-2xl p-8 border border-gray-100 shadow-lg hover:shadow-2xl hover:border-emerald-200 transform hover:-translate-y-2 transition-all duration-300 h-full flex flex-col">
+                    <div className={`w-16 h-16 bg-gradient-to-r ${value.color} rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-200 flex-shrink-0`}>
                       <Icon className="w-8 h-8 text-white" />
                     </div>
-                    <h3 className="text-xl font-display font-semibold text-gray-900 mb-4">
+                    <h3 className="text-xl font-display font-semibold text-gray-900 mb-4 flex-shrink-0">
                       {value.title}
                     </h3>
-                    <p className="text-gray-600 leading-relaxed">
+                    <p className="text-gray-600 leading-relaxed flex-grow">
                       {value.description}
                     </p>
                   </div>
@@ -229,12 +235,12 @@ function AboutPage() {
             {/* Timeline line */}
             <div className="absolute left-1/2 transform -translate-x-px h-full w-0.5 bg-gradient-to-b from-emerald-500 to-teal-500"></div>
             
-            <div className="space-y-12">
+            <div className="space-y-12 animate-fade-in">
               {timeline.map((item, index) => (
                 <Reveal key={item.year} delay={index * 0.1}>
                   <div className={`relative flex items-center ${index % 2 === 0 ? 'justify-start' : 'justify-end'}`}>
                     <div className={`w-5/12 ${index % 2 === 0 ? 'pr-8 text-right' : 'pl-8 text-left'}`}>
-                      <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-lg">
+                      <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300">
                         <div className="text-2xl font-bold text-emerald-600 mb-2">{item.year}</div>
                         <h3 className="text-xl font-semibold text-gray-900 mb-3">{item.title}</h3>
                         <p className="text-gray-600">{item.description}</p>
@@ -268,9 +274,9 @@ function AboutPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
             {teamData.map((member, index) => (
               <Reveal key={member.name} delay={index * 0.1}>
-                <div className="group bg-white rounded-2xl p-8 border border-gray-100 shadow-lg hover:shadow-2xl hover:border-emerald-200 transform hover:-translate-y-2 transition-all duration-300 text-center">
+                <div className="group bg-white rounded-2xl p-8 border border-gray-100 shadow-lg hover:shadow-2xl hover:border-emerald-200 transform hover:-translate-y-2 hover:scale-105 transition-all duration-300 text-center">
                   <div className="relative mx-auto mb-6">
-                    <div className="w-24 h-24 bg-gradient-to-r from-emerald-400 to-teal-400 rounded-full flex items-center justify-center mx-auto shadow-lg group-hover:shadow-xl transition-shadow">
+                    <div className="w-24 h-24 bg-gradient-to-r from-emerald-400 to-teal-400 rounded-full flex items-center justify-center mx-auto shadow-lg group-hover:shadow-xl group-hover:scale-110 transition-all duration-200">
                       <span className="text-2xl font-bold text-white">{member.name.charAt(0)}</span>
                     </div>
                     <div className="absolute -bottom-2 -right-2 w-8 h-8 bg-white rounded-full border-2 border-gray-100 flex items-center justify-center">

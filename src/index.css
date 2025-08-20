@@ -154,18 +154,20 @@ a[class*="bg-gradient"] * {
   color: rgb(17 24 39) !important;
 }
 
-/* Line clamp utility */
+/* Text truncation utilities */
 .line-clamp-2 {
   display: -webkit-box;
-  -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
   overflow: hidden;
 }
 
 .line-clamp-3 {
   display: -webkit-box;
-  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
   overflow: hidden;
 }
 
@@ -206,5 +208,21 @@ a[class*="bg-gradient"] * {
 
 .backdrop-blur-md {
   backdrop-filter: blur(12px);
+}
+
+/* Enhanced animations */
+@keyframes fade-in {
+  0% { 
+    opacity: 0; 
+    transform: translateY(20px); 
+  }
+  100% { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.6s ease-out forwards;
 }
 

@@ -5,12 +5,13 @@ function Testimonials({ items }) {
   const container = useRef(null)
   const [isPaused, setIsPaused] = useState(false)
   const [currentIndex, setCurrentIndex] = useState(0)
+  const [autoScrollEnabled, setAutoScrollEnabled] = useState(true)
   
   const extendedItems = [...items, ...items, ...items] // Triple for smoother infinite scroll
 
   useEffect(() => {
     const node = container.current
-    if (!node || isPaused) return
+    if (!node || isPaused || !autoScrollEnabled) return
     
     let frame
     const step = () => {
@@ -23,15 +24,37 @@ function Testimonials({ items }) {
     
     frame = requestAnimationFrame(step)
     return () => cancelAnimationFrame(frame)
-  }, [isPaused])
+  }, [isPaused, autoScrollEnabled])
 
   const scrollTo = (direction) => {
     const node = container.current
     if (!node) return
     
+    // Disable auto-scroll temporarily when user interacts
+    setAutoScrollEnabled(false)
+    
     const cardWidth = 400 // Approximate width including gap
     const scrollAmount = direction === 'left' ? -cardWidth : cardWidth
+    
     node.scrollBy({ left: scrollAmount, behavior: 'smooth' })
+    
+    // Re-enable auto-scroll after 3 seconds
+    setTimeout(() => {
+      setAutoScrollEnabled(true)
+    }, 3000)
+  }
+
+  const handleMouseEnter = () => {
+    setIsPaused(true)
+    setAutoScrollEnabled(false)
+  }
+  
+  const handleMouseLeave = () => {
+    setIsPaused(false)
+    // Delay re-enabling auto-scroll to avoid immediate restart
+    setTimeout(() => {
+      setAutoScrollEnabled(true)
+    }, 1000)
   }
 
   return (
@@ -40,13 +63,15 @@ function Testimonials({ items }) {
       <div className="flex justify-center gap-4 mb-8">
         <button
           onClick={() => scrollTo('left')}
-          className="flex items-center justify-center w-12 h-12 rounded-full bg-white shadow-lg border border-gray-200 hover:shadow-xl hover:border-blue-300 transition-all duration-200 group"
+          className="flex items-center justify-center w-12 h-12 rounded-full bg-white shadow-lg border border-gray-200 hover:shadow-xl hover:border-blue-300 hover:scale-110 transition-all duration-200 group focus:outline-none focus:ring-2 focus:ring-blue-400"
+          aria-label="Previous testimonial"
         >
           <FiArrowLeft className="text-gray-600 group-hover:text-blue-600 transition-colors" />
         </button>
         <button
           onClick={() => scrollTo('right')}
-          className="flex items-center justify-center w-12 h-12 rounded-full bg-white shadow-lg border border-gray-200 hover:shadow-xl hover:border-blue-300 transition-all duration-200 group"
+          className="flex items-center justify-center w-12 h-12 rounded-full bg-white shadow-lg border border-gray-200 hover:shadow-xl hover:border-blue-300 hover:scale-110 transition-all duration-200 group focus:outline-none focus:ring-2 focus:ring-blue-400"
+          aria-label="Next testimonial"
         >
           <FiArrowRight className="text-gray-600 group-hover:text-blue-600 transition-colors" />
         </button>
@@ -56,8 +81,8 @@ function Testimonials({ items }) {
       <div 
         className="overflow-x-auto scrollbar-hide" 
         ref={container}
-        onMouseEnter={() => setIsPaused(true)}
-        onMouseLeave={() => setIsPaused(false)}
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
         style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
       >
         <div className="flex gap-6 min-w-max pb-4">

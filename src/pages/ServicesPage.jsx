@@ -83,35 +83,30 @@ function ServicesPage() {
           <section id={c.id} key={c.id}>
             <Reveal delay={categoryIndex * 0.1}>
               <div className="grid lg:grid-cols-3 gap-12 items-start">
-                
                 {/* Category Header */}
                 <div className="lg:col-span-1 lg:sticky lg:top-32">
-                  <div className="bg-gradient-to-br from-white to-gray-50 rounded-2xl p-8 border border-gray-100 shadow-lg">
-                    <div className="w-16 h-16 bg-gradient-to-r from-blue-500 to-indigo-600 rounded-2xl flex items-center justify-center mb-6 shadow-lg">
+                  <div className="bg-gradient-to-br from-white to-gray-50 rounded-2xl p-8 border border-gray-100 shadow-lg hover:shadow-2xl hover:border-blue-200 transform hover:-translate-y-1 transition-all duration-300 group">
+                    <div className="w-16 h-16 bg-gradient-to-r from-blue-500 to-indigo-600 rounded-2xl flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform duration-200">
                       <img 
                         src={serviceIcons[c.id] || serviceIcons['web-app-dev']} 
                         alt="" 
                         className="w-8 h-8 text-white" 
                       />
                     </div>
-                    
                     <h2 className="text-3xl font-display font-bold text-gray-900 mb-4">{c.title}</h2>
                     <p className="text-lg text-gray-600 leading-relaxed mb-6">{c.blurb}</p>
-                    
-                    <Link to={`/services/${c.id}`} className="flex items-center text-blue-600 font-medium">
-                      <span>Explore Services</span>
+                    <Link to={`/services/${c.id}`} className="inline-flex items-center text-white font-semibold bg-gradient-to-r from-blue-600 to-indigo-600 px-6 py-3 rounded-xl shadow-lg hover:from-blue-700 hover:to-indigo-700 hover:scale-105 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-blue-400">
+                      <span>Explore {c.title}</span>
                       <FiArrowRight className="ml-2" />
                     </Link>
                   </div>
                 </div>
-                
                 {/* Services Grid */}
                 <div className="lg:col-span-2">
-                  <div className="grid gap-8 grid-cols-1 sm:grid-cols-2">
+                  <div className="grid gap-8 grid-cols-1 sm:grid-cols-2 animate-fade-in">
                     {c.subServices.map((s, i) => (
                       <Reveal key={s.title} delay={i * 0.1}>
-                        <div className="group bg-white rounded-2xl border border-gray-100 shadow-lg hover:shadow-2xl hover:border-blue-200 transform hover:-translate-y-2 transition-all duration-300 overflow-hidden">
-                          
+                        <div className="group bg-white rounded-2xl border border-gray-100 shadow-lg hover:shadow-2xl hover:border-blue-300 transform hover:-translate-y-2 transition-all duration-300 overflow-hidden">
                           {/* Service Image/Icon */}
                           <div className="aspect-video bg-gradient-to-br from-blue-50 to-indigo-50 overflow-hidden relative">
                             <img 
@@ -122,7 +117,6 @@ function ServicesPage() {
                             />
                             <div className="absolute inset-0 bg-gradient-to-tr from-blue-600/20 to-indigo-500/10"></div>
                           </div>
-                          
                           {/* Service Content */}
                           <div className="p-6">
                             <h3 className="text-xl font-display font-semibold text-gray-900 mb-3 group-hover:text-blue-700 transition-colors">

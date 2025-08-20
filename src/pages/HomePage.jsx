@@ -95,7 +95,7 @@ function HomePage() {
                     {/* Sub-services links */}
                     <div className="mt-4 grid grid-cols-1 gap-2">
                       {cat.subServices.slice(0, 3).map((s) => (
-                        <Link key={s.title} to={`/services/${cat.id}/${slugify(s.title)}`} className="flex items-center justify-between rounded-lg border border-gray-100 bg-gray-50 px-3 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                        <Link key={s.title} to={`/services/${cat.id}`} className="flex items-center justify-between rounded-lg border border-gray-100 bg-gray-50 px-3 py-2 text-sm text-gray-700 hover:bg-gray-100">
                           <span className="truncate">{s.title}</span>
                           <FiArrowRight className="ml-3 shrink-0 text-gray-500" />
                         </Link>

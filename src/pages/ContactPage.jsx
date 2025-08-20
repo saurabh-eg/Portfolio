@@ -154,7 +154,7 @@ function ContactPage() {
               const Icon = method.icon
               return (
                 <Reveal key={method.title} delay={index * 0.1}>
-                  <div className="group bg-white rounded-2xl p-6 border border-gray-100 shadow-lg hover:shadow-2xl hover:border-blue-200 transform hover:-translate-y-2 transition-all duration-300 text-center">
+                  <div className="group bg-white rounded-2xl p-6 border border-gray-100 shadow-lg hover:shadow-2xl hover:border-blue-300 transform hover:-translate-y-2 hover:scale-105 transition-all duration-300 text-center">
                     <div className={`w-16 h-16 bg-gradient-to-r ${method.color} rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-200`}>
                       <Icon className="w-8 h-8 text-white" />
                     </div>
